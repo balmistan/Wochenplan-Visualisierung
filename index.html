@@ -239,6 +239,22 @@ body.locked {
     padding: 12px clamp(8px, 2vw, 24px) 28px;
 }
 
+.project-link {
+    margin: 18px auto 4px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--md-muted);
+}
+
+.project-link a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-link a:hover {
+    text-decoration: underline;
+}
+
 #scroll-area.locked {
     overflow: hidden;
 }
@@ -469,7 +485,8 @@ td[data-code] {
     .notprintable,
     .noprintable,
     #optionsDropdown,
-    #dayMenu {
+    #dayMenu,
+    .project-link {
         display: none !important;
     }
 
@@ -653,6 +670,12 @@ td[data-code] {
     <div id="freitag-id" class="wday"></div>
     <div id="samstag-id" class="wday"></div>
     <div id="sonntag-id" class="wday"></div>
+
+    <footer class="project-link">
+        <a href="https://github.com/balmistan/Wochenplan" target="_blank" rel="noopener noreferrer">
+            Wochenplan-Projekt auf GitHub
+        </a>
+    </footer>
 </div>
 
 <div
