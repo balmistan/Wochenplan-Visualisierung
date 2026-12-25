@@ -631,6 +631,8 @@ td[data-code] {
         <div id="optionsDropdown" hidden>
             <button type="button" id="openJsonButton">Datei öffnen</button>
             <button type="button" id="printButton">Drucken</button>
+            <div class="menu-divider"></div>
+            <button type="button" id="clearBrowserDataButton" class="danger-action">Browserdaten löschen</button>
         </div>
 
         <input
@@ -1170,6 +1172,44 @@ document
         document.getElementById("optionsDropdown").hidden = true;
         document.getElementById("optionsMenuButton").setAttribute("aria-expanded", "false");
         window.print();
+    });
+
+document
+    .getElementById("clearBrowserDataButton")
+    .addEventListener("click", () => {
+        const confirmed = window.confirm(
+            "Möchtest du die lokal gespeicherten Wochenplan-Daten und die gewählte Tagesansicht löschen?"
+        );
+
+        document.getElementById("optionsDropdown").hidden = true;
+        document.getElementById("optionsMenuButton").setAttribute("aria-expanded", "false");
+
+        if (!confirmed) return;
+
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(DAY_STORAGE_KEY);
+        } catch (error) {
+            console.error("Browserdaten konnten nicht gelöscht werden:", error);
+        }
+
+        for (const [, id] of dayTables) {
+            document.getElementById(id).replaceChildren();
+        }
+
+        montagtabelle = [];
+        dienstagtabelle = [];
+        mittwochtabelle = [];
+        donnerstagtabelle = [];
+        freitagtabelle = [];
+        samstagtabelle = [];
+        sonntagtabelle = [];
+        zielbild = new Map();
+
+        document.getElementById("arbeit-ort").textContent = "";
+        document.getElementById("version").textContent = "";
+        document.getElementById("modalText").replaceChildren();
+        document.getElementById("codeModal").style.display = "none";
     });
 
 document
