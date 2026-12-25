@@ -630,6 +630,7 @@ td[data-code] {
 
         <div id="optionsDropdown" hidden>
             <button type="button" id="openJsonButton">Datei öffnen</button>
+            <button type="button" id="storageInfoButton">Informationen zur Datenspeicherung</button>
             <button type="button" id="printButton">Drucken</button>
             <div class="menu-divider"></div>
             <button type="button" id="clearBrowserDataButton" class="danger-action">Browserdaten löschen</button>
@@ -653,6 +654,30 @@ td[data-code] {
     <div id="freitag-id" class="wday"></div>
     <div id="samstag-id" class="wday"></div>
     <div id="sonntag-id" class="wday"></div>
+</div>
+
+<div
+    id="storageInfoModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="storageInfoTitle"
+>
+    <div class="modal-content">
+        <button
+            class="close-btn"
+            id="closeStorageInfo"
+            type="button"
+            aria-label="Schließen"
+        >
+            &times;
+        </button>
+        <h2 id="storageInfoTitle">Lokale Datenspeicherung</h2>
+        <p>Wenn du über „Datei öffnen“ eine gültige Wochenplan-JSON-Datei lädst, werden deren Daten lokal in diesem Browser auf diesem Gerät gespeichert.</p>
+        <p>Bei späteren Öffnungen der Visualisierung werden die zuletzt gespeicherten Daten automatisch wieder angezeigt. Du musst die Datei also nicht jedes Mal erneut öffnen.</p>
+        <p>Die gespeicherten Daten werden nicht automatisch gelöscht. Wenn du eine andere JSON-Datei öffnest, ersetzt sie den bisher gespeicherten Wochenplan.</p>
+        <p>Mit „Browserdaten löschen“ kannst du die gespeicherten Wochenplan-Daten jederzeit entfernen. Auch das Löschen der Website-Daten in den Browsereinstellungen kann sie entfernen.</p>
+    </div>
 </div>
 
 <div
@@ -1154,6 +1179,28 @@ document
                 String(!dropdown.hidden)
             );
     });
+document
+    .getElementById("storageInfoButton")
+    .addEventListener("click", () => {
+        document.getElementById("optionsDropdown").hidden = true;
+        document.getElementById("optionsMenuButton").setAttribute("aria-expanded", "false");
+        document.getElementById("storageInfoModal").style.display = "block";
+    });
+
+document
+    .getElementById("closeStorageInfo")
+    .addEventListener("click", () => {
+        document.getElementById("storageInfoModal").style.display = "none";
+    });
+
+document
+    .getElementById("storageInfoModal")
+    .addEventListener("click", (event) => {
+        if (event.target.id === "storageInfoModal") {
+            document.getElementById("storageInfoModal").style.display = "none";
+        }
+    });
+
 document
     .getElementById("openJsonButton")
     .addEventListener("click", () => {
