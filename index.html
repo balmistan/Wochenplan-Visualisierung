@@ -630,7 +630,7 @@ td[data-code] {
 
         <div id="optionsDropdown" hidden>
             <button type="button" id="openJsonButton">Datei öffnen</button>
-            <button type="button" id="storageInfoButton">Informationen zur Datenspeicherung</button>
+            <button type="button" id="storageInfoButton">Lokale Speicherung – Informationen</button>
             <button type="button" id="printButton">Drucken</button>
             <div class="menu-divider"></div>
             <button type="button" id="clearBrowserDataButton" class="danger-action">Browserdaten löschen</button>
@@ -672,11 +672,11 @@ td[data-code] {
         >
             &times;
         </button>
-        <h2 id="storageInfoTitle">Lokale Datenspeicherung</h2>
-        <p>Wenn du über „Datei öffnen“ eine gültige Wochenplan-JSON-Datei lädst, werden deren Daten lokal in diesem Browser auf diesem Gerät gespeichert.</p>
-        <p>Bei späteren Öffnungen der Visualisierung werden die zuletzt gespeicherten Daten automatisch wieder angezeigt. Du musst die Datei also nicht jedes Mal erneut öffnen.</p>
-        <p>Die gespeicherten Daten werden nicht automatisch gelöscht. Wenn du eine andere JSON-Datei öffnest, ersetzt sie den bisher gespeicherten Wochenplan.</p>
-        <p>Mit „Browserdaten löschen“ kannst du die gespeicherten Wochenplan-Daten jederzeit entfernen. Auch das Löschen der Website-Daten in den Browsereinstellungen kann sie entfernen.</p>
+        <h2 id="storageInfoTitle">Wochenplan-Daten im Browser speichern</h2>
+        <p><strong>Deine JSON-Datei bleibt unverändert.</strong> Sie wird weder verschoben noch gelöscht. Beim Öffnen mit „Datei öffnen“ liest die Visualisierung die Daten aus der Datei und speichert eine zusätzliche Kopie im lokalen Speicher dieses Browsers auf diesem Gerät.</p>
+        <p>Wenn du die Visualisierung später erneut öffnest, wird diese Browser-Kopie automatisch geladen. Du musst die JSON-Datei dafür nicht noch einmal auswählen.</p>
+        <p>Die Browser-Kopie bleibt erhalten und wird nicht automatisch gelöscht. Öffnest du eine andere JSON-Datei, wird nur die bisherige Browser-Kopie durch die Daten der neu geöffneten Datei ersetzt. Die ursprüngliche Datei bleibt dabei unverändert auf deinem Gerät.</p>
+        <p>Mit „Browserdaten löschen“ entfernst du die gespeicherte Wochenplan-Kopie aus dem Browser – <strong>nicht die JSON-Datei auf deinem Gerät</strong>. Auch das Löschen der Website-Daten in den Browsereinstellungen kann die Browser-Kopie entfernen.</p>
     </div>
 </div>
 
@@ -1225,7 +1225,7 @@ document
     .getElementById("clearBrowserDataButton")
     .addEventListener("click", () => {
         const confirmed = window.confirm(
-            "Möchtest du die lokal gespeicherten Wochenplan-Daten und die gewählte Tagesansicht löschen?"
+            "Möchtest du die im Browser gespeicherte Wochenplan-Kopie und die gewählte Tagesansicht löschen? Die ursprüngliche JSON-Datei auf deinem Gerät bleibt unverändert."
         );
 
         document.getElementById("optionsDropdown").hidden = true;
